@@ -6,6 +6,10 @@ SysMon is a Python command-line application that reports CPU utilization, RAM us
 
 To use SysMon, you need to have Python installed on your system. You can install the required dependencies using pip:
 
+```bash
+pip install -r requirements.txt
+```
+
 ## Usage
 To run SysMon, use the following command:
 
