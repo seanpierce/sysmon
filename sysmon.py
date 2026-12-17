@@ -3,21 +3,26 @@ import psutil
 from datetime import datetime
 
 def get_cpu_usage():
+    """Returns the current CPU usage percentage."""
     return psutil.cpu_percent(interval=1)
 
 def get_ram_usage():
+    """Returns the current RAM usage percentage."""
     ram = psutil.virtual_memory()
     return ram.percent
 
 def get_disk_usage():
+    """Returns the current disk usage percentage."""
     disk = psutil.disk_usage('/')
     return disk.percent
 
 def get_system_uptime():
+    """Returns the total time the system has been running."""
     uptime = datetime.now() - datetime.fromtimestamp(psutil.boot_time())
     return uptime
 
 def main():
+    """Main function to parse arguments and display system information."""
     parser = argparse.ArgumentParser(description='System Monitor')
     parser.add_argument('--json', action='store_true', help='Output in JSON format')
     args = parser.parse_args()
