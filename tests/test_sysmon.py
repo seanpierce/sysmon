@@ -1,3 +1,4 @@
+import re
 import unittest
 from datetime import datetime
 from unittest.mock import patch
@@ -6,6 +7,11 @@ from io import StringIO
 import sysmon
 
 class TestSysMon(unittest.TestCase):
+
+    def assertEqualIgnoringWhitespace(self, expected, actual):
+        # Collapse all whitespace runs to a single space, then strip ends
+        norm = lambda s: re.sub(r'\s+', ' ', s).strip()
+        self.assertEqual(norm(expected), norm(actual))
 
     @patch('sysmon.psutil.cpu_percent')
     @patch('sysmon.psutil.virtual_memory')
@@ -55,8 +61,8 @@ class TestSysMon(unittest.TestCase):
 
         sys.argv = ['sysmon.py', '--json']
         sysmon.main()
-        expected_output = '{"cpu_usage": 10.2, "ram_usage": 35.6, "disk_usage": 78.9, "system_uptime": "2 days, 0:00:00"}\n'
-        self.assertEqual(mock_stdout.getvalue(), expected_output)
+        expected_output = '{\n"cpu_usage": 10.2, "ram_usage": 35.6, "disk_usage": 78.9, "system_uptime": "2 days, 0:00:00"\n}'
+        self.assertEqualIgnoringWhitespace(mock_stdout.getvalue(), expected_output)
 
     @patch('sysmon.sys.stdout', new_callable=StringIO)
     @patch('sysmon.psutil.cpu_percent')

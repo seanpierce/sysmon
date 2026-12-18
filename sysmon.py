@@ -67,6 +67,7 @@ def main():
 
         if args.json:
             import json
+            data['system_uptime'] = str(data['system_uptime'])
             print(json.dumps(data, indent=4))
         else:
             print(f"CPU Usage: {data['cpu_usage']}%")
