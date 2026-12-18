@@ -1,6 +1,6 @@
 # SysMon - System Monitor
 
-SysMon is a Python command-line application that reports CPU utilization, RAM usage, disk usage, and system uptime using the `psutil` library. It supports an optional `--json` argument to output the data in JSON format.
+SysMon is a Python command-line application that reports CPU utilization, RAM usage, disk usage, and system uptime using the `psutil` library. It supports an optional `--json` argument to output the data in JSON format and a `--watch` flag for continuous monitoring with a customizable interval.
 
 ## Installation
 
@@ -43,6 +43,18 @@ The output will be in JSON format:
 }
 ```
 
+To enable continuous monitoring mode with a 5-second interval, use the `--watch` flag:
+
+```bash
+python sysmon.py --watch
+```
+
+To specify a custom interval, use the `--interval` argument:
+
+```bash
+python sysmon.py --watch --interval 10
+```
+
 ## Core Functionality
 
 SysMon provides the following core functionalities:
@@ -51,6 +63,7 @@ SysMon provides the following core functionalities:
 - **RAM Usage**: Monitors the current RAM usage percentage.
 - **Disk Usage**: Monitors the current disk usage percentage.
 - **System Uptime**: Displays the total time the system has been running.
+- **Continuous Monitoring**: Continuously monitors system metrics at a specified interval.
 
 ## Requirements
 
