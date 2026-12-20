@@ -12,6 +12,8 @@ When running inside WSL, SysMon can also retrieve hardware
 and utilization information directly from the Windows host
 through PowerShell.
 
+![screenshot](./screenshot.png "screenshot")
+
 ## Features
 
 - Overall CPU utilization.

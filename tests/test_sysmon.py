@@ -5,7 +5,7 @@ import unittest
 from contextlib import redirect_stdout, redirect_stderr
 from unittest.mock import patch, MagicMock
 
-import sysmon
+import src.sysmon.sysmon as sysmon
 
 
 class TestSysMon(unittest.TestCase):

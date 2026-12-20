@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+src/sysmon/__init__.py
+src/sysmon/__main__.py
+src/sysmon/cli.py
+src/sysmon.egg-info/PKG-INFO
+src/sysmon.egg-info/SOURCES.txt
+src/sysmon.egg-info/dependency_links.txt
+src/sysmon.egg-info/entry_points.txt
+src/sysmon.egg-info/requires.txt
+src/sysmon.egg-info/top_level.txt
+tests/test_sysmon.py

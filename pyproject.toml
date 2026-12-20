@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysmon"
+version = "0.1.0"
+description = "A stupid-simple command-line system monitoring utility."
+readme = "README.md"
+requires-python = ">=3.10"
+
+authors = [
+    { name = "Sean Pierce" }
+]
+
+dependencies = [
+    "psutil",
+    "rich"
+]
+
+[project.scripts]
+sysmon = "sysmon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
