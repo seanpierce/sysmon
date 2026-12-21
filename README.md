@@ -32,21 +32,54 @@ through PowerShell.
 
 ## Installation
 
-Clone or download the repository and navigate to the
-project directory.
+SysMon requires Python 3.10 or newer.
 
-Create and activate a Python virtual environment:
+### Using pipx (Recommended)
 
-    python -m venv .venv
+Install SysMon directly from GitHub:
+
+    pipx install git+https://github.com/seanpierce/sysmon.git
+
+SysMon and its dependencies are installed in an isolated
+Python environment. The sysmon command is available from
+any directory without activating a virtual environment.
+
+### Using pip
+
+Install into an active Python environment:
+
+    pip install git+https://github.com/seanpierce/sysmon.git
+
+### Development Installation
+
+Clone the repository:
+
+    git clone https://github.com/seanpierce/sysmon.git
+    cd sysmon
+
+Create and activate a virtual environment:
+
+    python3 -m venv .venv
     source .venv/bin/activate
 
 On Windows PowerShell:
 
+    python -m venv .venv
     .venv\Scripts\Activate.ps1
 
-Install the dependencies:
+Install the application in editable mode:
 
-    pip install -r requirements.txt
+    python -m pip install -e .
+
+### Updating
+
+If installed directly from GitHub using pipx:
+
+    pipx upgrade seanpierce-sysmon
+
+### Uninstalling
+
+    pipx uninstall seanpierce-sysmon
 
 ## Usage
 
@@ -54,7 +87,7 @@ Install the dependencies:
 
 Display a snapshot of the current operating environment:
 
-    python sysmon.py
+    sysmon
 
 SysMon displays CPU utilization, individual logical
 processors, memory statistics, mounted storage volumes,
@@ -71,7 +104,7 @@ machine.
 
 To monitor the Windows host, use the --host argument:
 
-    python sysmon.py --host
+    sysmon --host
 
 Windows host mode additionally provides:
 
@@ -94,15 +127,15 @@ available.
 Display the ten processes consuming the most resident
 memory:
 
-    python sysmon.py --processes
+    sysmon --processes
 
 To monitor Windows processes from WSL:
 
-    python sysmon.py --host --processes
+    sysmon --host --processes
 
 Specify a custom number of processes:
 
-    python sysmon.py --host --processes --top 25
+    sysmon --host --processes --top 25
 
 Process information includes:
 
@@ -119,17 +152,17 @@ not be summed to calculate total system memory usage.
 
 Enable continuous monitoring:
 
-    python sysmon.py --watch
+    sysmon --watch
 
 By default, SysMon waits five seconds between samples.
 
 Specify a custom interval:
 
-    python sysmon.py --watch --interval 10
+    sysmon --watch --interval 10
 
 Continuously monitor Windows hardware and processes:
 
-    python sysmon.py --host --processes --watch --interval 5
+    sysmon --host --processes --watch --interval 5
 
 Press Ctrl+C to stop monitoring.
 
@@ -138,15 +171,15 @@ Press Ctrl+C to stop monitoring.
 SysMon supports structured JSON output for scripting,
 automation, and integration with external applications.
 
-    python sysmon.py --json
+    sysmon --json
 
 Retrieve Windows hardware and process information as JSON:
 
-    python sysmon.py --host --processes --json
+    sysmon --host --processes --json
 
 Format JSON output for readability:
 
-    python sysmon.py --host --json | python -m json.tool
+    sysmon --host --json | python3 -m json.tool
 
 JSON output includes aggregate utilization, individual
 processor utilization, memory details, storage volumes,
@@ -172,6 +205,7 @@ own line (newline-delimited JSON).
 | --interval N | Delay between samples in seconds |
 | --processes | Display processes ranked by memory |
 | --top N | Number of processes to display |
+| --version | Display the installed version |
 | --help | Display available commands |
 
 Default monitoring interval: 5 seconds.
@@ -220,13 +254,13 @@ disk activity or read/write throughput.
 
 ## Requirements
 
-- Python 3.12 recommended.
+- Python 3.10 or newer (3.12 recommended).
 - psutil.
-- Rich (recommended for colorized output).
+- Rich.
 - Windows PowerShell for Windows host monitoring.
 
-All other Python dependencies are part of the standard
-library.
+Python package dependencies are installed automatically.
+Windows host monitoring from WSL requires interoperability.
 
 ## Testing
 

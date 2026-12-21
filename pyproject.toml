@@ -3,20 +3,48 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sysmon"
+name = "seanpierce-sysmon"
 version = "0.1.0"
 description = "A stupid-simple command-line system monitoring utility."
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 
 authors = [
     { name = "Sean Pierce" }
+]
+
+keywords = [
+    "system-monitor",
+    "cpu",
+    "memory",
+    "hardware",
+    "wsl",
+    "windows",
+    "cli"
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+    "Topic :: Utilities"
 ]
 
 dependencies = [
     "psutil",
     "rich"
 ]
+
+[project.urls]
+Homepage = "https://github.com/seanpierce/sysmon"
+Repository = "https://github.com/seanpierce/sysmon"
+Issues = "https://github.com/seanpierce/sysmon/issues"
 
 [project.scripts]
 sysmon = "sysmon.cli:main"

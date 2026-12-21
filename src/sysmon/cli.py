@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 from datetime import timedelta
+from importlib.metadata import version
 from pathlib import Path
 
 import psutil
@@ -351,6 +352,7 @@ def positive_count(value):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"SysMon {version('seanpierce-sysmon')}")
     parser.add_argument("--json", action="store_true", help="Output JSON (one object per sample in watch mode)")
     parser.add_argument("--watch", action="store_true", help="Continuously refresh statistics")
     parser.add_argument("--interval", type=positive_interval, default=5.0, help="Seconds between samples (default 5)")
