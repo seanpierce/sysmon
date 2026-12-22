@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "seanpierce-sysmon"
-version = "0.1.0"
+version = "0.1.0.post1"
 description = "A stupid-simple command-line system monitoring utility."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,6 +44,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/seanpierce/sysmon"
 Repository = "https://github.com/seanpierce/sysmon"
+Documentation = "https://github.com/seanpierce/sysmon/wiki"
 Issues = "https://github.com/seanpierce/sysmon/issues"
 
 [project.scripts]
