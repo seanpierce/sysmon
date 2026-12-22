@@ -104,6 +104,85 @@ sysmon --json
 sysmon --version
 ```
 
+## Python API
+
+SysMon can also be used as an importable Python library,
+allowing system metrics to be integrated into applications,
+dashboards, automation scripts, and monitoring tools.
+
+### Basic Usage
+
+```python
+from sysmon import get_metrics
+
+metrics = get_metrics()
+
+print(metrics["cpu_usage"])
+print(metrics["ram_usage"])
+print(metrics["disk_usage"])
+print(metrics["uptime_seconds"])
+```
+
+### Custom CPU Sampling Interval
+
+```python
+metrics = get_metrics(cpu_interval=0.25)
+```
+
+The default local CPU sampling interval is one second.
+Shorter intervals reduce collection time but may produce
+less stable utilization measurements.
+
+### Process Monitoring
+
+```python
+from sysmon import get_top_processes
+
+processes = get_top_processes(limit=5)
+
+for process in processes:
+    print(process)
+```
+
+Process information can also be included in a complete
+system snapshot:
+
+```python
+metrics = get_metrics(processes=True, top=5)
+```
+
+### Windows Host Monitoring
+
+On Windows or WSL with PowerShell interoperability enabled:
+
+```python
+metrics = get_metrics(host=True)
+```
+
+### JSON Serialization
+
+System metrics are returned as a JSON-compatible Python
+dictionary.
+
+```python
+import json
+from sysmon import get_metrics
+
+print(json.dumps(get_metrics(), indent=2))
+```
+
+### API Parameters
+
+| Parameter | Default | Description |
+|---|---|---|
+| `host` | `False` | Collect Windows host metrics |
+| `processes` | `False` | Include process memory information |
+| `top` | `10` | Maximum number of processes |
+| `cpu_interval` | `1.0` | Local CPU sampling duration in seconds |
+
+The Python API does not automatically start background
+threads, print to the terminal, or require a running service.
+
 ## Documentation
 
 For detailed usage instructions, command-line arguments, and operating environment information, see the [SysMon Wiki](https://github.com/seanpierce/sysmon/wiki).
